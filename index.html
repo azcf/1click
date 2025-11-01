@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1Click Global - 从中国工厂，直达全球市场</title>
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #fbbc04;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+            --success: #34a853;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-premium {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-premium:hover {
+            background-color: #e6a800;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Page Content */
+        .page-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 200px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 160px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--gray);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-visual {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(45deg, #1a73e8, #0d47a1);
+            border-radius: 10px 0 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        /* Value Props Section */
+        .value-props {
+            background-color: white;
+        }
+        
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .prop-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .prop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .prop-icon {
+            width: 70px;
+            height: 70px;
+            background-color: #e8f0fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: #f8f9fa;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .service-header {
+            padding: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .service-body {
+            padding: 25px;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .service-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+        
+        .premium-card {
+            border: 2px solid var(--secondary);
+            position: relative;
+        }
+        
+        .premium-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        /* Case Studies Section */
+        .case-studies {
+            background-color: white;
+        }
+        
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .case-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .case-content {
+            padding: 25px;
+        }
+        
+        .case-tag {
+            display: inline-block;
+            background: #e8f0fe;
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Process Section */
+        .process {
+            background-color: #f8f9fa;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .process-steps:before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary);
+            z-index: 1;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        /* Resources Section */
+        .resources {
+            background-color: white;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .resource-content {
+            padding: 25px;
+        }
+        
+        /* Contact Form */
+        .contact {
+            background-color: #f8f9fa;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: white;
+        }
+        
+        .cta-section p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc1c6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #3c4043;
+            color: #9aa0a6;
+            font-size: 0.9rem;
+        }
+        
+        /* Page-specific styles */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 140px 0 80px;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            color: white;
+        }
+        
+        .page-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .content-section {
+            padding: 80px 0;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-visual {
+                position: relative;
+                width: 100%;
+                height: 300px;
+                transform: none;
+                margin-top: 30px;
+                border-radius: 10px;
+            }
+            
+            .hero {
+                padding: 140px 0 60px;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .process-steps:before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                margin: 20px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .services-grid, .cases-grid, .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">1Click Global</a>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#services">我们的服务</a></li>
+                    <li><a href="#advantage">1Click优势</a></li>
+                    <li><a href="#cases">成功案例</a></li>
+                    <li><a href="#resources">免费资源</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <a href="#contact" class="btn btn-secondary">免费获取方案</a>
+                    <a href="#contact" class="btn">预约战略咨询</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="page-content">
+        <!-- Home Page -->
+        <div id="home" class="page">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>从中国工厂，直达全球市场</h1>
+                        <p>1Click Global是您的<strong>全球品牌与销售加速伙伴</strong>。我们运用AI驱动的社交营销策略与20年深耕3C行业的深厚经验，为您构建海外品牌形象，打通销售渠道，将您的制造实力转化为持续的全球订单。</p>
+                        <div class="hero-buttons">
+                            <a href="#contact" class="btn">免费获取海外营销方案</a>
+                            <a href="#contact" class="btn btn-secondary">预约战略顾问咨询</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        1Click Social - 连接中国制造与全球市场
+                    </div>
+                </div>
+            </section>
+
+            <!-- Value Propositions -->
+            <section class="value-props">
+                <div class="container">
+                    <h2>为什么3C行业的出口商选择1Click Global？</h2>
+                    <div class="props-grid">
+                        <div class="prop-card">
+                            <div class="prop-icon">🎯</div>
+                            <h3>AI驱动的精准营销</h3>
+                            <p>不再盲目投放。我们的人工智能系统分析全球市场数据，精准定位您的目标客户，高效生成销售线索。</p>
+                        </div>
+                        <div class="prop-card">
+                            <div class="prop-icon">🧠</div>
+                            <h3>3C行业专家智库</h3>
+                            <p>我们懂您的产品。创始团队拥有20年3C行业经验，从元器件到市场趋势，我们能用"行话"为您制定制胜策略。</p>
+                        </div>
+                        <div class="prop-card">
+                            <div class="prop-icon">🔗</div>
+                            <h3>全球分销渠道建设</h3>
+                            <p>不止于品牌曝光。我们致力于为您建立长期的海外分销网络，直接对接零售商和经销商，实现可持续增长。</p>
+                        </div>
+                        <div class="prop-card">
+                            <div class="prop-icon">🚀</div>
+                            <h3>一站式出海解决方案</h3>
+                            <p>从零到一，全权负责。涵盖品牌定位、内容创作、广告投放、数据分析到渠道开发，让您专注于生产。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services -->
+            <section class="services">
+                <div class="container">
+                    <h2>为您量身定制的出海路径</h2>
+                    <div class="services-grid">
+                        <!-- Basic Plan -->
+                        <div class="service-card">
+                            <div class="service-header">
+                                <h3>品牌启动计划</h3>
+                                <p>从零开始，系统化建立您的海外品牌形象，获取初步询盘。</p>
+                            </div>
+                            <div class="service-body">
+                                <ul class="service-features">
+                                    <li>专业社媒账号搭建 (LinkedIn/YouTube)</li>
+                                    <li>AI优化内容创作 (每月15篇)</li>
+                                    <li>基础社群管理与互动</li>
+                                    <li>月度绩效报告</li>
+                                </ul>
+                                <div class="service-price">￥8,888 / 月起</div>
+                                <a href="#contact" class="btn btn-secondary" style="width: 100%; text-align: center;">了解更多</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Growth Plan -->
+                        <div class="service-card">
+                            <div class="service-header">
+                                <h3>增长加速计划</h3>
+                                <p>专注于获取高质量销售线索，加速海外业务增长。</p>
+                            </div>
+                            <div class="service-body">
+                                <ul class="service-features">
+                                    <li>包含"品牌启动计划"所有服务</li>
+                                    <li>AI驱动的销售线索挖掘漏斗</li>
+                                    <li>精准社交媒体广告管理与优化</li>
+                                    <li>高级数据分析与线索追踪</li>
+                                </ul>
+                                <div class="service-price">定制报价</div>
+                                <a href="#contact" class="btn btn-secondary" style="width: 100%; text-align: center;">了解更多</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Premium Plan -->
+                        <div class="service-card premium-card">
+                            <div class="premium-badge">旗舰服务</div>
+                            <div class="service-header">
+                                <h3>战略渠道伙伴</h3>
+                                <p>建立全球分销网络，实现品牌溢价与长期市场占领。</p>
+                            </div>
+                            <div class="service-body">
+                                <ul class="service-features">
+                                    <li>专属经销商招募活动</li>
+                                    <li>合作伙伴赋能与联合营销</li>
+                                    <li>专属"3C全球需求预测"洞察报告</li>
+                                    <li>专属客户总监与季度战略会议</li>
+                                </ul>
+                                <div class="service-price">定制企业方案</div>
+                                <a href="#contact" class="btn btn-premium" style="width: 100%; text-align: center;">预约咨询</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Case Studies -->
+            <section class="case-studies">
+                <div class="container">
+                    <h2>我们助力3C企业成功出海</h2>
+                    <div class="cases-grid">
+                        <!-- Case 1 -->
+                        <div class="case-card">
+                            <div class="case-content">
+                                <span class="case-tag">音频设备</span>
+                                <h3>深圳某音频制造商</h3>
+                                <p><strong>挑战:</strong> 零品牌知名度，依赖低价OEM订单。</p>
+                                <p><strong>成果:</strong> 6个月内，通过社媒获取250+高质量询盘，成功签约3家欧洲新OEM客户，利润率提升15%。</p>
+                                <a href="#cases" class="btn btn-secondary">查看详情</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Case 2 -->
+                        <div class="case-card">
+                            <div class="case-content">
+                                <span class="case-tag">无人机配件</span>
+                                <h3>东莞某无人机配件企业</h3>
+                                <p><strong>挑战:</strong> 需要建立高端品牌形象并招募专业分销商。</p>
+                                <p><strong>成果:</strong> 作为"战略渠道伙伴"，9个月内成功开拓5家欧洲高端市场分销商，预计出口额提升200%。</p>
+                                <a href="#cases" class="btn btn-secondary">查看详情</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="container">
+                    <h2>开启您的全球品牌之旅</h2>
+                    <p>立即进行我们独有的"海外营销就绪度评估"，获取个性化的诊断报告，了解您的企业在出海路上的优势与短板。</p>
+                    <a href="#contact" class="btn" style="background: white; color: var(--primary);">立即免费获取</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Services Page -->
+        <div id="services" class="page" style="display: none;">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>我们的服务</h1>
+                    <p>针对不同发展阶段和需求的3C供应商，我们提供量身定制的出海解决方案</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="services-grid">
+                        <!-- Basic Plan -->
+                        <div class="service-card">
+                            <div class="service-header">
+                                <h3>品牌启动计划</h3>
+                                <p>从零开始，系统化建立您的海外品牌形象，获取初步询盘。</p>
+                            </div>
+                            <div class="service-body">
+                                <ul class="service-features">
+                                    <li>专业社媒账号搭建 (LinkedIn/YouTube)</li>
+                                    <li>AI优化内容创作 (每月15篇)</li>
+                                    <li>基础社群管理与互动</li>
+                                    <li>月度绩效报告</li>
+                                    <li>品牌故事与定位策划</li>
+                                    <li>竞争对手分析报告</li>
+                                </ul>
+                                <div class="service-price">￥8,888 / 月起</div>
+                                <a href="#contact" class="btn btn-secondary" style="width: 100%; text-align: center;">立即咨询</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Growth Plan -->
+                        <div class="service-card">
+                            <div class="service-header">
+                                <h3>增长加速计划</h3>
+                                <p>专注于获取高质量销售线索，加速海外业务增长。</p>
+                            </div>
+                            <div class="service-body">
+                                <ul class="service-features">
+                                    <li>包含"品牌启动计划"所有服务</li>
+                                    <li>AI驱动的销售线索挖掘漏斗</li>
+                                    <li>精准社交媒体广告管理与优化</li>
+                                    <li>高级数据分析与线索追踪</li>
+                                    <li>营销自动化流程设置</li>
+                                    <li>竞争对手广告策略分析</li>
+                                </ul>
+                                <div class="service-price">定制报价</div>
+                                <a href="#contact" class="btn btn-secondary" style="width: 100%; text-align: center;">立即咨询</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Premium Plan -->
+                        <div class="service-card premium-card">
+                            <div class="premium-badge">旗舰服务</div>
+                            <div class="service-header">
+                                <h3>战略渠道伙伴</h3>
+                                <p>建立全球分销网络，实现品牌溢价与长期市场占领。</p>
+                            </div>
+                            <div class="service-body">
+                                <ul class="service-features">
+                                    <li>专属经销商招募活动</li>
+                                    <li>合作伙伴赋能与联合营销</li>
+                                    <li>专属"3C全球需求预测"洞察报告</li>
+                                    <li>专属客户总监与季度战略会议</li>
+                                    <li>全球渠道管理与支持</li>
+                                    <li>品牌价值与定价策略咨询</li>
+                                </ul>
+                                <div class="service-price">定制企业方案</div>
+                                <a href="#contact" class="btn btn-premium" style="width: 100%; text-align: center;">预约咨询</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="process">
+                <div class="container">
+                    <h2>我们的工作流程</h2>
+                    <div class="process-steps">
+                        <div class="process-step">
+                            <div class="step-number">1</div>
+                            <h3>诊断与策略</h3>
+                            <p>免费AI驱动的现状分析，制定个性化出海策略</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">2</div>
+                            <h3>品牌重塑</h3>
+                            <p>打造符合西方市场的品牌故事与视觉形象</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">3</div>
+                            <h3>智能执行</h3>
+                            <p>AI驱动的内容创作、广告投放与线索挖掘</p>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-number">4</div>
+                            <h3>分析与扩张</h3>
+                            <p>数据驱动优化，持续扩展市场份额</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Advantage Page -->
+        <div id="advantage" class="page" style="display: none;">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>1Click优势</h1>
+                    <p>结合AI技术与20年3C行业经验的独特优势，助您在全球市场脱颖而出</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="props-grid">
+                        <div class="prop-card">
+                            <div class="prop-icon">🔍</div>
+                            <h3>深度行业洞察</h3>
+                            <p>20年3C行业经验，深谙产品特性、供应链与市场趋势，能用行业术语精准沟通，制定符合行业特点的营销策略。</p>
+                        </div>
+                        <div class="prop-card">
+                            <div class="prop-icon">🤖</div>
+                            <h3>AI驱动效率</h3>
+                            <p>专有的AI工具分析全球市场数据，预测趋势，优化广告投放，实现精准获客，大幅提升营销ROI。</p>
+                        </div>
+                        <div class="prop-card">
+                            <div class="prop-icon">🌍</div>
+                            <h3>全球资源网络</h3>
+                            <p>与欧美主流电商平台、分销商、媒体建立长期合作关系，助您快速建立海外销售渠道。</p>
+                        </div>
+                        <div class="prop-card">
+                            <div class="prop-icon">📊</div>
+                            <h3>数据驱动决策</h3>
+                            <p>实时监控营销效果，通过数据分析持续优化策略，确保每一分投入都有明确回报。</p>
+                        </div>
+                        <div class="prop-card">
+                            <div class="prop-icon">🔄</div>
+                            <h3>全方位服务</h3>
+                            <p>从品牌定位、内容创作到渠道建设、销售转化，提供一站式出海解决方案，省去您多方协调的烦恼。</p>
+                        </div>
+                        <div class="prop-card">
+                            <div class="prop-icon">⚡</div>
+                            <h3>快速启动能力</h3>
+                            <p>标准化的服务流程与AI工具结合，确保项目快速启动，2周内即可看到初步成效。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <div class="container">
+                    <h2>体验1Click优势</h2>
+                    <p>立即预约免费咨询，了解如何将我们的独特优势转化为您的业务增长动力</p>
+                    <a href="#contact" class="btn" style="background: white; color: var(--primary);">立即预约</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Cases Page -->
+        <div id="cases" class="page" style="display: none;">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>成功案例</h1>
+                    <p>见证我们如何帮助3C企业从中国工厂走向全球市场</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="cases-grid">
+                        <!-- Case 1 -->
+                        <div class="case-card">
+                            <div class="case-content">
+                                <span class="case-tag">音频设备</span>
+                                <h3>深圳某音频制造商</h3>
+                                <p><strong>挑战:</strong> 零品牌知名度，依赖低价OEM订单，利润空间不断被压缩。</p>
+                                <p><strong>解决方案:</strong> 我们为其制定了"品牌启动计划"，通过专业的LinkedIn内容建立品牌形象，利用AI工具精准定位欧美高端音频设备买家。</p>
+                                <p><strong>成果:</strong> 6个月内，通过社媒获取250+高质量询盘，成功签约3家欧洲新OEM客户，利润率提升15%，并开始建立自主品牌。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Case 2 -->
+                        <div class="case-card">
+                            <div class="case-content">
+                                <span class="case-tag">无人机配件</span>
+                                <h3>东莞某无人机配件企业</h3>
+                                <p><strong>挑战:</strong> 产品质量优秀但缺乏品牌认知，难以进入欧美高端市场。</p>
+                                <p><strong>解决方案:</strong> 我们启动"战略渠道伙伴"服务，通过专业的行业内容定位其技术优势，并主动对接欧美专业无人机分销商。</p>
+                                <p><strong>成果:</strong> 9个月内成功开拓5家欧洲高端市场分销商，预计出口额提升200%，品牌溢价达到30%。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Case 3 -->
+                        <div class="case-card">
+                            <div class="case-content">
+                                <span class="case-tag">智能穿戴</span>
+                                <h3>广州某智能手表厂商</h3>
+                                <p><strong>挑战:</strong> 面对激烈价格竞争，需要差异化定位并开拓新市场。</p>
+                                <p><strong>解决方案:</strong> 我们执行"增长加速计划"，通过AI分析发现健康监测功能的蓝海市场，并针对性地开展内容营销。</p>
+                                <p><strong>成果:</strong> 4个月内获得180+北美地区零售商询盘，签约12家新客户，客单价提升25%。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Case 4 -->
+                        <div class="case-card">
+                            <div class="case-content">
+                                <span class="case-tag">充电设备</span>
+                                <h3>惠州某充电设备制造商</h3>
+                                <p><strong>挑战:</strong> 产品同质化严重，需要建立技术领先形象。</p>
+                                <p><strong>解决方案:</strong> 我们通过专业技术内容营销，突出其GaN技术的优势，并利用YouTube视频展示产品性能。</p>
+                                <p><strong>成果:</strong> 3个月内YouTube频道增长5000+专业粉丝，获得50+跨境电商卖家合作，月均询盘量增加300%。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <div class="container">
+                    <h2>成为下一个成功案例</h2>
+                    <p>让我们帮助您复制这些成功经验，将您的产品推向全球市场</p>
+                    <a href="#contact" class="btn" style="background: white; color: var(--primary);">立即咨询</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Resources Page -->
+        <div id="resources" class="page" style="display: none;">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>免费资源</h1>
+                    <p>获取我们专为3C行业打造的出海工具与洞察报告</p>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="container">
+                    <div class="resources-grid">
+                        <div class="resource-card">
+                            <div class="resource-content">
+                                <h3>海外营销就绪度评估</h3>
+                                <p>通过我们专有的评估工具，了解您的企业在品牌、渠道、内容等方面的准备情况，并获得个性化改进建议。</p>
+                                <a href="#contact" class="btn btn-secondary">免费评估</a>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="resource-content">
+                                <h3>3C行业出海白皮书</h3>
+                                <p>获取最新的3C行业全球市场趋势、消费者洞察以及成功出海策略，为您的决策提供数据支持。</p>
+                                <a href="#contact" class="btn btn-secondary">下载报告</a>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="resource-content">
+                                <h3>社媒内容模板库</h3>
+                                <p>获取我们为3C行业精心设计的社交媒体内容模板，包括文案框架、视觉设计指南等，快速提升内容质量。</p>
+                                <a href="#contact" class="btn btn-secondary">获取模板</a>
+                            </div>
+                        </div>
+                        
+                        <div class="resource-card">
+                            <div class="resource-content">
+                                <h3>AI营销工具试用</h3>
+                                <p>体验我们专为3C行业开发的AI营销工具，包括竞品分析、内容生成、受众洞察等功能。</p>
+                                <a href="#contact" class="btn btn-secondary">免费试用</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <div class="container">
+                    <h2>需要定制化解决方案？</h2>
+                    <p>我们的专家团队可以为您提供一对一的咨询，针对您的具体需求制定专属出海策略</p>
+                    <a href="#contact" class="btn" style="background: white; color: var(--primary);">预约专家咨询</a>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page" style="display: none;">
+            <section class="page-hero">
+                <div class="container">
+                    <h1>联系我们</h1>
+                    <p>让我们了解您的需求，为您量身定制出海解决方案</p>
+                </div>
+            </section>
+
+            <section class="contact">
+                <div class="container">
+                    <div class="contact-container">
+                        <div>
+                            <h2>获取免费咨询</h2>
+                            <p>填写以下表单，我们的专家将在24小时内与您联系，为您提供免费的初步出海策略建议。</p>
+                            
+                            <div class="contact-info">
+                                <h3>联系信息</h3>
+                                <p><strong>电话:</strong> +86 138 0013 8000</p>
+                                <p><strong>邮箱:</strong> contact@1click-global.com</p>
+                                <p><strong>微信:</strong> 1Click-Golbal</p>
+                                <p><strong>地址:</strong> 深圳市南山区科技园</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-form">
+                            <form id="consultation-form">
+                                <div class="form-group">
+                                    <label for="name">姓名</label>
+                                    <input type="text" id="name" name="name" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="company">公司名称</label>
+                                    <input type="text" id="company" name="company" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone">电话</label>
+                                    <input type="tel" id="phone" name="phone" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">邮箱</label>
+                                    <input type="email" id="email" name="email" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="product">主要产品</label>
+                                    <input type="text" id="product" name="product" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="service">感兴趣的服务</label>
+                                    <select id="service" name="service" required>
+                                        <option value="">请选择</option>
+                                        <option value="brand">品牌启动计划</option>
+                                        <option value="growth">增长加速计划</option>
+                                        <option value="premium">战略渠道伙伴</option>
+                                        <option value="consult">免费咨询</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">具体需求</label>
+                                    <textarea id="message" name="message"></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn" style="width: 100%;">提交咨询</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>1Click Global</h4>
+                    <p>您的全球品牌与销售加速伙伴，专注于帮助中国3C供应商成功出海。</p>
+                </div>
+                <div class="footer-column">
+                    <h4>快速链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#services">我们的服务</a></li>
+                        <li><a href="#cases">成功案例</a></li>
+                        <li><a href="#advantage">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>联系我们</h4>
+                    <ul class="footer-links">
+                        <li>电话: +86 138 0013 8000</li>
+                        <li>邮箱: contact@1click-global.com</li>
+                        <li>微信: 1Click-Global</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>法律</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">隐私政策</a></li>
+                        <li><a href="#">服务条款</a></li>
+                        <li><a href="#">Cookie政策</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 1Click Global. 版权所有。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Single Page Application navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show home page by default
+            showPage('home');
+            
+            // Set up navigation
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    if (targetId) {
+                        showPage(targetId);
+                        // Update URL without refreshing
+                        history.pushState(null, null, `#${targetId}`);
+                    }
+                });
+            });
+            
+            // Handle browser back/forward buttons
+            window.addEventListener('popstate', function() {
+                const hash = window.location.hash.substring(1) || 'home';
+                showPage(hash);
+            });
+            
+            // Form submission
+            document.getElementById('consultation-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('感谢您的咨询！我们的专家将在24小时内与您联系。');
+                this.reset();
+            });
+        });
+        
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Show the selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.style.display = 'block';
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.backgroundColor = 'white';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
